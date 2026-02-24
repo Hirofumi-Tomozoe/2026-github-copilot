@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <main class="card">
+      <h1 class="title">ポモドーロタイマー</h1>
+
+      <div class="status">作業中</div>
+
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 120 120" width="280" height="280">
+          <defs></defs>
+          <circle class="ring-bg" cx="60" cy="60" r="50" />
+          <circle class="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="0" />
+        </svg>
+        <div class="time-display" id="timeDisplay">25:00</div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">開始</button>
+        <button id="resetBtn" class="btn">リセット</button>
+      </div>
+
+      <div class="stats card-footer">
+        <div class="stat-item">
+          <div class="stat-value" id="todayCount">0</div>
+          <div class="stat-label">完了</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="todayTime">0分</div>
+          <div class="stat-label">集中時間</div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/static/js/timer.js"></script>
+  </body>
+</html>

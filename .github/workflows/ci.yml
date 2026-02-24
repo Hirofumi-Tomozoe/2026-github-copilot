@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install backend deps
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "1.pomodoro/requirements.txt" ]; then pip install -r 1.pomodoro/requirements.txt; else pip install pytest; fi
+      - name: Run backend tests
+        run: |
+          if [ -d "1.pomodoro/tests" ]; then pytest 1.pomodoro/tests; else echo "No backend tests - skipped"; fi
+
+  frontend:
+    name: Frontend tests (jest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install frontend deps
+        run: |
+          cd 1.pomodoro
+          npm ci
+      - name: Run frontend tests
+        run: |
+          cd 1.pomodoro
+          npm test
